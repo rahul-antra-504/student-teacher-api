@@ -1,8 +1,9 @@
 package com.homework.student_teacher_api.controller;
 
 import com.homework.student_teacher_api.entity.Teacher;
-import com.homework.student_teacher_api.repository.TeacherRepository;
+import com.homework.student_teacher_api.service.TeacherService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -11,20 +12,20 @@ import java.util.List;
 @RequestMapping("/api/teachers")
 public class TeacherController {
 
-    private TeacherRepository teacherRepository;
+    private final TeacherService teacherService;
 
     @Autowired
-    public TeacherController(TeacherRepository teacherRepository) {
-        this.teacherRepository = teacherRepository;
+    public TeacherController(TeacherService teacherService) {
+        this.teacherService = teacherService;
     }
 
     @PostMapping
-    public Teacher createTeacher(@RequestBody Teacher teacher) {
-        return teacherRepository.save(teacher);
+    public ResponseEntity<Teacher> createTeacher(@RequestBody Teacher teacher) {
+        return ResponseEntity.ok(teacherService.createTeacher(teacher));
     }
 
     @GetMapping
-    public List<Teacher> getAllTeachers() {
-        return teacherRepository.findAll();
+    public ResponseEntity<List<Teacher>> getAllTeachers() {
+        return ResponseEntity.ok(teacherService.getAllTeachers());
     }
 }
